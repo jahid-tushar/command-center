@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Camera feeds, sample</title><style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#1b1b1b;color:#E6EEF5;font:15px/1.4 "Avenir Next","Segoe UI",Arial,sans-serif}
+body{display:flex;flex-direction:column;gap:8px;padding:8px}
+.hd,.t,.ft{background:#13202D;border:1px solid #2b3a48}
+.hd{padding:10px 16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:#0B1622}.hd h1{font-size:24px;font-weight:500;color:#fff}.hd span{color:#B8C6D3;font-size:14px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px}
+.t{display:flex;gap:14px;padding:10px;min-height:0;min-width:0;overflow:hidden}
+.m{flex:0 1 auto;height:100%;aspect-ratio:16/9;max-width:62%;background:#0B1622;align-self:center;max-height:100%}
+.m video,.m canvas{width:100%;height:100%;object-fit:contain;display:block}
+.x{flex:1;min-width:150px;display:flex;flex-direction:column;gap:7px;justify-content:center}
+.x h2{font-size:17px;color:#fff;font-weight:600;line-height:1.2}.x p{font-size:14px;color:#C9D4DE}.x b{color:#2CB5A8;font-weight:600}
+.g{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px}.r{background:#F5A524;color:#1b1b1b}.i{background:#4DA3E8;color:#0B1622}
+.ft{padding:7px 16px;font-size:13px;color:#B8C6D3}.ft a{color:#8fc7f3}
+@media(max-width:900px){html,body{height:auto}main{grid-template-columns:1fr;grid-template-rows:none}.t{flex-direction:column}.m{max-width:100%;height:auto;width:100%}}
+</style></head><body>
+<div class="hd"><h1>Camera Feeds</h1><span>Recorded samples and illustrations. No camera is live, and none of these is a real quarry or mine site.</span></div>
+<main>
+<section class="t"><div class="m"><video id="v1" autoplay muted loop playsinline controls></video></div><div class="x"><span class="g r">RECORDED SAMPLE</span><h2>Sack counting</h2><p><b>Sees:</b> each sack on the line</p><p><b>Records:</b> number of sacks by mineral and time</p><p><b>Use at:</b> Gaibandha mineral plant</p></div></section>
+<section class="t"><div class="m"><canvas id="c1" width="960" height="540" role="img" aria-label="Illustration of a truck number check at a gate"></canvas></div><div class="x"><span class="g i">ILLUSTRATION</span><h2>Truck check at the gate</h2><p><b>Sees:</b> the vehicle number</p><p><b>Records:</b> whether it is on the lessee list</p><p><b>Use at:</b> quarry checkpoints, such as Tentulia and Jaflong</p></div></section>
+<section class="t"><div class="m"><canvas id="c2" width="960" height="540" role="img" aria-label="Illustration of coal passing over a belt scale"></canvas></div><div class="x"><span class="g i">ILLUSTRATION</span><h2>Belt scale</h2><p><b>Reads:</b> the weight passing on the belt</p><p><b>Records:</b> tonnes for each day</p><p><b>Use at:</b> Barapukuria coal mine</p></div></section>
+<section class="t"><div class="m"><video id="v2" autoplay muted loop playsinline controls></video></div><div class="x"><span class="g r">RECORDED SAMPLE</span><h2>Restricted zone</h2><p><b>Sees:</b> a person entering a marked area</p><p><b>Records:</b> time and place, then sends an alert</p><p><b>Use at:</b> plant and stock areas</p></div></section>
+</main>
+<div class="ft">Counting and number reading need camera software or a scale connection. ArcGIS receives the result and shows it on the map and dashboards. Clips: <a href="https://github.com/jagennath-hari/ConveyorVision-Bag-Counter" target="_blank" rel="noopener">Jagennath Hari, BSD 3-Clause</a>; <a href="https://github.com/intel-iot-devkit/sample-videos" target="_blank" rel="noopener">Intel IoT DevKit</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Both were edited.</div>
+<script>
+const BASE='media/';
+v1.poster=BASE+'sack-count.jpg';v1.src=BASE+'sack-count.mp4';v2.poster=BASE+'restricted-zone.jpg';v2.src=BASE+'restricted-zone.mp4';
+const F='"Avenir Next","Segoe UI",Arial,sans-serif',ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,cl=t=>Math.max(0,Math.min(1,t));
+function rr(g,x,y,w,h,r,f){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=f;g.fill()}
+function tx(g,s,x,y,z,c,b,a){g.font=(b?'600 ':'')+z+'px '+F;g.fillStyle=c;g.textAlign=a||'left';g.fillText(s,x,y)}
+function sky(g,h){const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#16303f');q.addColorStop(1,'#2f5361');g.fillStyle=q;g.fillRect(0,0,960,h);g.fillStyle='#1d3d48';g.beginPath();g.moveTo(0,h);for(let x=0;x<=960;x+=8)g.lineTo(x,h-70-45*Math.sin(x/95+.6)-22*Math.sin(x/37));g.lineTo(960,h);g.fill()}
+function wheel(g,x,y,a){g.fillStyle='#0c0f12';g.beginPath();g.arc(x,y,30,0,7);g.fill();g.fillStyle='#8795A1';g.beginPath();g.arc(x,y,14,0,7);g.fill();g.strokeStyle='#36424d';g.lineWidth=4;for(let k=0;k<3;k++){g.beginPath();g.moveTo(x+13*Math.cos(a+k*2.09),y+13*Math.sin(a+k*2.09));g.lineTo(x,y);g.stroke()}}
+const P=[['SAMPLE-1042',1],['SAMPLE-7781',0]];
+function truck(t){const g=c1.getContext('2d'),T=t%16,n=T<8?0:1,s=T%8,[num,ok]=P[n];sky(g,380);g.fillStyle='#3b4249';g.fillRect(0,380,960,160);g.fillStyle='#d9c15a';for(let x=0;x<960;x+=90)g.fillRect(x,472,48,6);
+ let x=s<2.2?-430+ease(cl(s/2.2))*560:130;if(s>5.6)x=ok?130+Math.pow((s-5.6)/2.4,2)*1000:130-Math.pow((s-5.6)/2.4,2)*640;
+ g.fillStyle='#a9782f';g.beginPath();g.moveTo(x+18,262);g.quadraticCurveTo(x+110,196,x+226,262);g.fill();rr(g,x,258,246,118,6,'#c98a2b');g.fillStyle='#a66f1e';for(let k=1;k<5;k++)g.fillRect(x+k*49,264,4,106);
+ rr(g,x+252,232,108,146,12,'#2d7fc1');rr(g,x+288,248,62,50,6,'#bfe3f5');rr(g,x+300,342,60,24,3,'#f4f4f4');tx(g,num.slice(-4),x+330,360,17,'#111',1,'center');g.fillStyle='#20262c';g.fillRect(x-4,376,366,12);[56,122,304].forEach(k=>wheel(g,x+k,396,x/30));
+ const up=ok&&s>5?ease(cl((s-5)/.7)):0;g.fillStyle='#d7dee4';g.fillRect(596,268,18,152);g.save();g.translate(605,300);g.rotate(-up*1.35);for(let k=0;k<8;k++){g.fillStyle=k%2?'#f4f4f4':'#E5484D';g.fillRect(k*36,-7,36,14)}g.restore();
+ g.fillStyle='#8795A1';g.fillRect(700,120,10,264);rr(g,652,104,70,34,6,'#e6eef5');g.fillStyle='#111';g.beginPath();g.arc(656,121,11,0,7);g.fill();
+ if(s>2.3&&s<5.6){g.fillStyle='rgba(77,163,232,.16)';g.beginPath();g.moveTo(650,121);g.lineTo(x+296,336);g.lineTo(x+366,372);g.fill();g.strokeStyle='#4DA3E8';g.lineWidth=4;g.strokeRect(x+294,336,72,36)}
+ if(s>2.8){rr(g,30,26,560,104,8,'rgba(11,22,34,.93)');tx(g,'Vehicle number',52,58,19,'#B8C6D3');tx(g,num,52,102,36,'#fff',1);if(s>3.8){rr(g,322,46,250,64,6,ok?'#46A758':'#E5484D');tx(g,ok?'Registered':'Not registered',447,75,24,'#fff',1,'center');tx(g,ok?'Gate opens':'Alert sent',447,100,18,'#fff',0,'center')}}}
+const L=[...Array(46)].map((_,i)=>({o:i*21+((i*37)%13),r:11+((i*53)%12),d:(i*29)%16}));
+function belt(t){const g=c2.getContext('2d'),R=62+9*Math.sin(t*.8)+4*Math.sin(t*2.1),tot=(410+t*.35);g.fillStyle='#17252f';g.fillRect(0,0,960,540);g.fillStyle='#20323e';for(let x=40;x<960;x+=150)g.fillRect(x,0,16,440);g.fillStyle='#2a3338';g.fillRect(0,440,960,100);
+ const y=330;L.forEach((l,i)=>{const x=(l.o+t*95)%970-5;g.fillStyle=['#0c0d0f','#191c20','#25292e'][i%3];g.beginPath();for(let k=0;k<7;k++){const a=k*.9+i,r=l.r*(k%2?.82:1.1);g.lineTo(x+r*Math.cos(a),y-10-l.d+r*.8*Math.sin(a))}g.fill()});
+ g.fillStyle='#4a545c';g.fillRect(0,y,960,13);g.fillRect(0,y+56,960,9);for(let x=30;x<960;x+=100){g.fillStyle='#8795A1';g.beginPath();g.arc(x,y+30,17,0,7);g.fill();g.strokeStyle='#2a3338';g.lineWidth=4;const a=t*5;g.beginPath();g.moveTo(x-15*Math.cos(a),y+30-15*Math.sin(a));g.lineTo(x+15*Math.cos(a),y+30+15*Math.sin(a));g.stroke()}
+ g.fillStyle='#6b7780';[20,470,920].forEach(x=>g.fillRect(x,y+65,18,70));
+ rr(g,392,y+16,176,36,5,'#2CB5A8');tx(g,'BELT SCALE',480,y+41,20,'#0B1622',1,'center');g.strokeStyle='#2CB5A8';g.lineWidth=3;g.setLineDash([8,7]);g.beginPath();g.moveTo(480,y+14);g.lineTo(480,176);g.stroke();g.setLineDash([]);
+ rr(g,30,24,900,150,8,'rgba(11,22,34,.95)');tx(g,'Weight on the belt now',54,60,19,'#B8C6D3');tx(g,R.toFixed(0)+' t per hour',54,108,38,'#fff',1);tx(g,'Made-up number',54,146,18,'#F5A524');tx(g,'Total today',350,60,19,'#B8C6D3');tx(g,tot.toFixed(1)+' t',350,108,38,'#2CB5A8',1);tx(g,'Made-up number',350,146,18,'#F5A524');
+ g.strokeStyle='#F5A524';g.lineWidth=3;g.beginPath();for(let k=0;k<=80;k++){const u=t-(80-k)*.12,v=62+9*Math.sin(u*.8)+4*Math.sin(u*2.1);g.lineTo(600+k*3.8,100-(v-62)*3)}g.stroke();tx(g,'Last few seconds',600,160,17,'#B8C6D3')}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function f(ms){const t=ms/1000;truck(t);belt(t);if(!still)requestAnimationFrame(f)}still?f(4600):requestAnimationFrame(f);
+window.__draw=t=>{truck(t);belt(t)};
+</script></body></html>
