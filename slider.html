@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bholaganj, 2009 and 2022</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.32/esri/themes/dark/main.css">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#1b1b1b;color:#E6EEF5;font:15px/1.4 "Avenir Next","Segoe UI",Arial,sans-serif}
+body{display:flex;flex-direction:column;gap:8px;padding:8px}.b{background:#13202D;border:1px solid #2b3a48}
+.hd{padding:10px 16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:#0B1622}.hd h1{font-size:24px;font-weight:500;color:#fff}.hd span{color:#B8C6D3;font-size:14px}
+main{flex:1;min-height:0;display:flex;gap:8px}#w{flex:1;position:relative;min-width:0;min-height:0}#v{position:absolute;inset:0}
+.d{position:absolute;top:12px;z-index:5;background:rgba(11,22,34,.92);color:#fff;font-weight:700;font-size:17px;padding:5px 12px;border-radius:3px;pointer-events:none}#a{left:62px}#z{right:14px}
+aside{width:330px;padding:18px;display:flex;flex-direction:column;gap:12px;overflow:auto}aside h2{font-size:17px;color:#2CB5A8;font-weight:600}aside p{color:#E6EEF5}
+.bt{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;font-size:14px;background:#0B1622;color:#E6EEF5;border:1px solid #4a6076;border-radius:3px;padding:7px 12px;cursor:pointer}button:hover{background:#1d3042}button:focus-visible{outline:2px solid #6cc5ff}
+.n{color:#F5A524}
+.wall body{padding:0;gap:0}.wall .hd,.wall aside,.wall .esri-ui-top-left{display:none}.wall #w{border:0}.wall .d{font-size:13px;top:6px;padding:2px 8px}.wall #a{left:6px}.wall #z{right:6px}
+@media(max-width:800px){html:not(.wall) main{flex-direction:column}html:not(.wall) aside{width:auto;max-height:45%}}
+</style><script>const WALL=new URLSearchParams(location.search).has('wall');if(WALL)document.documentElement.className='wall'</script></head><body>
+<div class="hd b"><h1>Satellite Change at Bholaganj</h1><span>Real satellite images of Companiganj, Sylhet. Drag the line to compare.</span></div>
+<main><div id="w" class="b"><div id="v"></div><div class="d" id="a">17 Dec 2009</div><div class="d" id="z">20 Nov 2022</div></div>
+<aside class="b"><div class="bt"><button data-p="94">Show 2009</button><button data-p="6">Show 2022</button><button data-p="50">Half and half</button></div>
+<h2>What you can see</h2><p>In 2009 the river bed is a wide area of sand with many small pits.</p><p>In 2022 a large lake and several ponds are in the same place.</p>
+<h2>What BOMD can do with it</h2><p>Compare each quarry at regular dates, then send an officer only where the land has changed.</p>
+<h2 class="n">What it does not show</h2><p>The images show that the land changed. They do not show who caused it or whether it was legal. That needs a field visit.</p>
+</aside></main>
+<script src="https://js.arcgis.com/4.32/"></script><script>
+require(['esri/Map','esri/views/MapView','esri/layers/WebTileLayer','esri/widgets/Swipe'],(M,V,W,S)=>{
+ const L=(n,t,c)=>new W({title:t,copyright:c,urlTemplate:'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/'+n+'/{level}/{row}/{col}'});
+ const a=L(2168,'17 December 2009','World Imagery Wayback: Esri, DigitalGlobe'),z=L(64001,'20 November 2022','World Imagery Wayback: Esri, Vantor');
+ const v=new V({container:'v',map:new M({layers:[a,z]}),center:[91.7535,25.1615],scale:WALL?55000:20000,constraints:{minZoom:12,maxZoom:18},popupEnabled:false});
+ if(WALL)v.navigation.mouseWheelZoomEnabled=false;
+ const s=new S({view:v,leadingLayers:[a],trailingLayers:[z],direction:'horizontal',position:50});v.ui.add(s);window.__s=s;window.__v=v;
+ let id;const go=(to,ms)=>new Promise(r=>{cancelAnimationFrame(id);const f=s.position,t0=performance.now();const k=t=>{const u=Math.min(1,(t-t0)/ms),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;s.position=f+(to-f)*e;u<1?id=requestAnimationFrame(k):r()};id=requestAnimationFrame(k)});
+ document.querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.p,900));
+ let held=false;document.getElementById('w').addEventListener('pointerdown',()=>{held=true;cancelAnimationFrame(id)},true);
+ v.when(async()=>{await new Promise(r=>setTimeout(r,3500));if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(const p of [85,15,50])if(!held)await go(p,2400)});
+});
+</script></body></html>
