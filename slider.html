@@ -23,7 +23,7 @@ aside{width:330px;padding:18px;display:flex;flex-direction:column;gap:12px;overf
 require(['esri/Map','esri/views/MapView','esri/layers/WebTileLayer','esri/widgets/Swipe'],(M,V,W,S)=>{
  const L=(n,t,c)=>new W({title:t,copyright:c,urlTemplate:'https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/'+n+'/{level}/{row}/{col}'});
  const a=L(2168,'17 December 2009','World Imagery Wayback: Esri, DigitalGlobe'),z=L(64001,'20 November 2022','World Imagery Wayback: Esri, Vantor');
- const v=new V({container:'v',map:new M({layers:[a,z]}),center:[91.7535,25.1615],scale:WALL?55000:20000,constraints:{minZoom:12,maxZoom:18},popupEnabled:false});
+ const v=new V({container:'v',map:new M({layers:[a,z]}),center:WALL?[91.7525,25.158]:[91.7535,25.1615],scale:WALL?42000:20000,constraints:{minZoom:12,maxZoom:18},popupEnabled:false});
  if(WALL)v.navigation.mouseWheelZoomEnabled=false;
  const s=new S({view:v,leadingLayers:[a],trailingLayers:[z],direction:'horizontal',position:50});v.ui.add(s);window.__s=s;window.__v=v;
  let id;const go=(to,ms)=>new Promise(r=>{cancelAnimationFrame(id);const f=s.position,t0=performance.now();const k=t=>{const u=Math.min(1,(t-t0)/ms),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;s.position=f+(to-f)*e;u<1?id=requestAnimationFrame(k):r()};id=requestAnimationFrame(k)});
