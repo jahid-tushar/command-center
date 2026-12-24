@@ -11,8 +11,13 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-templat
 .x h2{font-size:17px;color:#fff;font-weight:600;line-height:1.2}.x p{font-size:14px;color:#C9D4DE}.x b{color:#2CB5A8;font-weight:600}
 .g{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px}.r{background:#F5A524;color:#1b1b1b}.i{background:#4DA3E8;color:#0B1622}
 .ft{padding:7px 16px;font-size:13px;color:#B8C6D3}.ft a{color:#8fc7f3}
-@media(max-width:900px){html,body{height:auto}main{grid-template-columns:1fr;grid-template-rows:none}.t{flex-direction:column}.m{max-width:100%;height:auto;width:100%}}
-</style></head><body>
+@media(max-width:900px){html:not(.wall),html:not(.wall) body{height:auto}html:not(.wall) main{grid-template-columns:1fr;grid-template-rows:none}html:not(.wall) .t{flex-direction:column}html:not(.wall) .m{max-width:100%;height:auto;width:100%}}
+
+.wall body{padding:0;gap:0;background:#13202D}.wall .hd,.wall .x p,.wall .ft .l{display:none}.wall main{gap:4px;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.wall .t{position:relative;display:block;padding:0;border:0;background:#0B1622}.wall .m{width:100%;height:100%;max-width:none;aspect-ratio:auto}.wall .m video{object-fit:cover;object-position:50% 40%}.wall .m canvas{object-fit:cover;object-position:50% 100%}
+.wall .x{position:absolute;left:0;right:0;top:0;min-width:0;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;padding:3px 7px;background:rgba(11,22,34,.88)}.wall .x h2{font-size:13px;order:1}.wall .g{order:2;font-size:10px;padding:1px 5px;align-self:center;white-space:nowrap}
+.wall .ft{border:0;padding:2px 8px;font-size:10.5px;white-space:nowrap;overflow:hidden}
+</style><script>const WALL=new URLSearchParams(location.search).has('wall');if(WALL)document.documentElement.className='wall'</script></head><body>
 <div class="hd"><h1>Camera Feeds</h1><span>Recorded samples and illustrations. No camera is live, and none of these is a real quarry or mine site.</span></div>
 <main>
 <section class="t"><div class="m"><video id="v1" autoplay muted loop playsinline controls></video></div><div class="x"><span class="g r">RECORDED SAMPLE</span><h2>Sack counting</h2><p><b>Sees:</b> each sack on the line</p><p><b>Records:</b> number of sacks by mineral and time</p><p><b>Use at:</b> Gaibandha mineral plant</p></div></section>
@@ -20,7 +25,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-templat
 <section class="t"><div class="m"><canvas id="c2" width="960" height="540" role="img" aria-label="Illustration of coal passing over a belt scale"></canvas></div><div class="x"><span class="g i">ILLUSTRATION</span><h2>Belt scale</h2><p><b>Reads:</b> the weight passing on the belt</p><p><b>Records:</b> tonnes for each day</p><p><b>Use at:</b> Barapukuria coal mine</p></div></section>
 <section class="t"><div class="m"><video id="v2" autoplay muted loop playsinline controls></video></div><div class="x"><span class="g r">RECORDED SAMPLE</span><h2>Restricted zone</h2><p><b>Sees:</b> a person entering a marked area</p><p><b>Records:</b> time and place, then sends an alert</p><p><b>Use at:</b> plant and stock areas</p></div></section>
 </main>
-<div class="ft">Counting and number reading need camera software or a scale connection. ArcGIS receives the result and shows it on the map and dashboards. Clips: <a href="https://github.com/jagennath-hari/ConveyorVision-Bag-Counter" target="_blank" rel="noopener">Jagennath Hari, BSD 3-Clause</a>; <a href="https://github.com/intel-iot-devkit/sample-videos" target="_blank" rel="noopener">Intel IoT DevKit</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Both were edited.</div>
+<div class="ft"><span class="l">Counting and number reading need camera software or a scale connection. ArcGIS receives the result and shows it on the map and dashboards. </span>Clips: <a href="https://github.com/jagennath-hari/ConveyorVision-Bag-Counter" target="_blank" rel="noopener">Jagennath Hari, BSD 3-Clause</a>; <a href="https://github.com/intel-iot-devkit/sample-videos" target="_blank" rel="noopener">Intel IoT DevKit</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Both were edited.</div>
 <script>
 const BASE='media/';
 v1.poster=BASE+'sack-count.jpg';v1.src=BASE+'sack-count.mp4';v2.poster=BASE+'restricted-zone.jpg';v2.src=BASE+'restricted-zone.mp4';
@@ -38,13 +43,15 @@ function truck(t){const g=c1.getContext('2d'),T=t%16,n=T<8?0:1,s=T%8,[num,ok]=P[
  const up=ok&&s>5?ease(cl((s-5)/.7)):0;g.fillStyle='#d7dee4';g.fillRect(596,268,18,152);g.save();g.translate(605,300);g.rotate(-up*1.35);for(let k=0;k<8;k++){g.fillStyle=k%2?'#f4f4f4':'#E5484D';g.fillRect(k*36,-7,36,14)}g.restore();
  g.fillStyle='#8795A1';g.fillRect(700,120,10,264);rr(g,652,104,70,34,6,'#e6eef5');g.fillStyle='#111';g.beginPath();g.arc(656,121,11,0,7);g.fill();
  if(s>2.3&&s<5.6){g.fillStyle='rgba(77,163,232,.16)';g.beginPath();g.moveTo(650,121);g.lineTo(x+296,336);g.lineTo(x+366,372);g.fill();g.strokeStyle='#4DA3E8';g.lineWidth=4;g.strokeRect(x+294,336,72,36)}
- if(s>2.8){rr(g,30,26,560,104,8,'rgba(11,22,34,.93)');tx(g,'Vehicle number',52,58,19,'#B8C6D3');tx(g,num,52,102,36,'#fff',1);if(s>3.8){rr(g,322,46,250,64,6,ok?'#46A758':'#E5484D');tx(g,ok?'Registered':'Not registered',447,75,24,'#fff',1,'center');tx(g,ok?'Gate opens':'Alert sent',447,100,18,'#fff',0,'center')}}}
+ if(s>2.8&&WALL){rr(g,0,436,960,104,0,s>3.8?(ok?'#46A758':'#E5484D'):'#0B1622');tx(g,num,30,506,50,'#fff',1);if(s>3.8)tx(g,ok?'Registered':'Not registered',930,506,50,'#fff',1,'right')}
+ if(s>2.8&&!WALL){rr(g,30,26,560,104,8,'rgba(11,22,34,.93)');tx(g,'Vehicle number',52,58,19,'#B8C6D3');tx(g,num,52,102,36,'#fff',1);if(s>3.8){rr(g,322,46,250,64,6,ok?'#46A758':'#E5484D');tx(g,ok?'Registered':'Not registered',447,75,24,'#fff',1,'center');tx(g,ok?'Gate opens':'Alert sent',447,100,18,'#fff',0,'center')}}}
 const L=[...Array(46)].map((_,i)=>({o:i*21+((i*37)%13),r:11+((i*53)%12),d:(i*29)%16}));
 function belt(t){const g=c2.getContext('2d'),R=62+9*Math.sin(t*.8)+4*Math.sin(t*2.1),tot=(410+t*.35);g.fillStyle='#17252f';g.fillRect(0,0,960,540);g.fillStyle='#20323e';for(let x=40;x<960;x+=150)g.fillRect(x,0,16,440);g.fillStyle='#2a3338';g.fillRect(0,440,960,100);
  const y=330;L.forEach((l,i)=>{const x=(l.o+t*95)%970-5;g.fillStyle=['#0c0d0f','#191c20','#25292e'][i%3];g.beginPath();for(let k=0;k<7;k++){const a=k*.9+i,r=l.r*(k%2?.82:1.1);g.lineTo(x+r*Math.cos(a),y-10-l.d+r*.8*Math.sin(a))}g.fill()});
  g.fillStyle='#4a545c';g.fillRect(0,y,960,13);g.fillRect(0,y+56,960,9);for(let x=30;x<960;x+=100){g.fillStyle='#8795A1';g.beginPath();g.arc(x,y+30,17,0,7);g.fill();g.strokeStyle='#2a3338';g.lineWidth=4;const a=t*5;g.beginPath();g.moveTo(x-15*Math.cos(a),y+30-15*Math.sin(a));g.lineTo(x+15*Math.cos(a),y+30+15*Math.sin(a));g.stroke()}
  g.fillStyle='#6b7780';[20,470,920].forEach(x=>g.fillRect(x,y+65,18,70));
  rr(g,392,y+16,176,36,5,'#2CB5A8');tx(g,'BELT SCALE',480,y+41,20,'#0B1622',1,'center');g.strokeStyle='#2CB5A8';g.lineWidth=3;g.setLineDash([8,7]);g.beginPath();g.moveTo(480,y+14);g.lineTo(480,176);g.stroke();g.setLineDash([]);
+ if(WALL){rr(g,0,436,960,104,0,'rgba(11,22,34,.96)');tx(g,R.toFixed(0)+' t per hour',30,506,50,'#fff',1);tx(g,'Made-up number',930,506,40,'#F5A524',1,'right');return}
  rr(g,30,24,900,150,8,'rgba(11,22,34,.95)');tx(g,'Weight on the belt now',54,60,19,'#B8C6D3');tx(g,R.toFixed(0)+' t per hour',54,108,38,'#fff',1);tx(g,'Made-up number',54,146,18,'#F5A524');tx(g,'Total today',350,60,19,'#B8C6D3');tx(g,tot.toFixed(1)+' t',350,108,38,'#2CB5A8',1);tx(g,'Made-up number',350,146,18,'#F5A524');
  g.strokeStyle='#F5A524';g.lineWidth=3;g.beginPath();for(let k=0;k<=80;k++){const u=t-(80-k)*.12,v=62+9*Math.sin(u*.8)+4*Math.sin(u*2.1);g.lineTo(600+k*3.8,100-(v-62)*3)}g.stroke();tx(g,'Last few seconds',600,160,17,'#B8C6D3')}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
