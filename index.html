@@ -24,6 +24,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-templat
 <script>
 const BASE='media/';
 v1.poster=BASE+'sack-count.jpg';v1.src=BASE+'sack-count.mp4';v2.poster=BASE+'restricted-zone.jpg';v2.src=BASE+'restricted-zone.mp4';
+for(const v of [v1,v2]){let held=0;v.muted=true;const go=()=>{if(!held&&v.paused)v.play().catch(()=>{})};v.addEventListener('pause',()=>{if(v.matches(':hover')&&!v.ended)held=1});v.addEventListener('play',()=>held=0);['loadeddata','canplay'].forEach(e=>v.addEventListener(e,go));setInterval(go,1500);v.load()}
 const F='"Avenir Next","Segoe UI",Arial,sans-serif',ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,cl=t=>Math.max(0,Math.min(1,t));
 function rr(g,x,y,w,h,r,f){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=f;g.fill()}
 function tx(g,s,x,y,z,c,b,a){g.font=(b?'600 ':'')+z+'px '+F;g.fillStyle=c;g.textAlign=a||'left';g.fillText(s,x,y)}
